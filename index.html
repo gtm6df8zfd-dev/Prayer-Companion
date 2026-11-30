@@ -6,9 +6,7 @@
 <meta name="apple-mobile-web-app-title" content="Sursum">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#7a1d2a">
-<link rel="apple-touch-icon" id="ati" href="apple-touch-icon.png">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -2766,7 +2764,7 @@ function aboutUI(c){
  secT(c,'Where the texts come from');para('Traditional prayers are given in common English wording, with Latin in its traditional forms. Scripture quotations are from the Douay-Rheims Bible (Challoner revision), a Catholic translation in the public domain. Psalms follow its numbering, with the more familiar modern number in brackets, for example Psalm 22 (23). The full Bible in the Bible tab uses the public-domain Douay-Rheims text from the open Bible Databases project, and every Scripture quotation in the app is taken word for word from it. The Faroese prayers were supplied by the app\'s creator from Faroese prayer texts.');
  para('Many texts were written or translated with the help of Claude, an AI assistant: the saint lives, the journey reflections, the guides, many short prayers, and the Faroese menus. They have not yet been checked by a priest. For anything official, use an approved prayer book or ask a priest.','tr');
  secT(c,'Please note');para('This is a personal project, not an official publication of the Catholic Church.');
- var v=el('p','tr','Version 9 · November 2026');v.style.marginTop='14px';c.appendChild(v)}
+ var v=el('p','tr','Version 10 · November 2026');v.style.marginTop='14px';c.appendChild(v)}
 function welcome(force){
  if(!force&&ls('pc-welcomed',false))return;
  var ov=el('div','welcome'),inn=el('div','inner');ov.appendChild(inn);
@@ -3583,7 +3581,15 @@ function parseRef(str){
  if(c<1||c>BIDX[i][3].length)return null;if(a>BIDX[i][3][c-1])a=b=0;
  return {b:i,c:c,a:a,e:b}}
 function bookFile(i){return 'bible/'+('0'+(i+1)).slice(-2)+'.json'}
-function loadBook(i){if(BC[i])return Promise.resolve(BC[i]);return fetch(bookFile(i)).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){BC[i]=j;return j})}
+var BPRE=null,BPRES=['bible/','Bible/','','bible/bible/','prayer-companion/bible/'],BFULL=null;
+var BCDN=['https://cdn.jsdelivr.net/gh/scrollmapper/bible_databases@59b18c5af5845728c275d5b7178ad0d024172b1f/formats/json/DRC.json','https://raw.githubusercontent.com/scrollmapper/bible_databases/59b18c5af5845728c275d5b7178ad0d024172b1f/formats/json/DRC.json'];
+function bGet(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){if(!Array.isArray(j)||!Array.isArray(j[0]))throw new Error('bad');return j})}
+function bOnline(){if(BFULL)return BFULL;var k=0;function nx(){if(k>=BCDN.length)return Promise.reject(new Error('offline'));return fetch(BCDN[k++]).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){d.books.slice(0,73).forEach(function(b,n){if(!BC[n])BC[n]=b.chapters.map(function(c){var a=[];c.verses.forEach(function(v){a[v.verse-1]=v.text});return a})});return true}).catch(function(){return nx()})}
+ BFULL=nx().catch(function(e){BFULL=null;throw e});return BFULL}
+function loadBook(i){if(BC[i])return Promise.resolve(BC[i]);var f=('0'+(i+1)).slice(-2)+'.json';
+ var list=BPRE!==null?[BPRE]:BPRES.slice(),k=0;
+ function nx(){if(k>=list.length)return bOnline().then(function(){if(!BC[i])throw new Error('missing');return BC[i]});var p=list[k++];return bGet(p+f).then(function(j){BPRE=p;BC[i]=j;return j}).catch(function(){return nx()})}
+ return nx()}
 function bname(i){return BIDX[i][0]=='Psalms'?'Psalm':BIDX[i][0]}
 function bref(i,c,a,e){return bname(i)+' '+c+(a?':'+a+(e&&e!=a?'-'+e:''):'')}
 function openRef(ref){var r=typeof ref=='string'?parseRef(ref):ref;if(!r){BV={m:'books'};return show(5)}
@@ -3640,7 +3646,7 @@ function bChapter(){
    var cp=el('button','fav','Copy');cp.onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText('“'+txt+'”\n'+ref+' (Douay-Rheims)').then(function(){cp.textContent='Copied'}).catch(function(){})};bar.appendChild(cp);
    var cl=el('button','fav','Clear');cl.onclick=function(){BSEL=[];body.querySelectorAll('.sel').forEach(function(x){x.classList.remove('sel')});vBar()};bar.appendChild(cl);trUI()}
   trUI()
- }).catch(function(){body.textContent='';body.appendChild(el('p',0,'This book could not be loaded. Check your internet connection and try again.'))})}
+ }).catch(function(){body.textContent='';body.appendChild(el('p',0,'This book could not be loaded. Check your internet connection and try again. If you host Sursum yourself, the books belong in a folder named bible, next to index.html.'))})}
 function bSearch(){
  var q=BV.q,back=el('button','fav','‹ Books');back.onclick=function(){BV={m:'books'};bible()};app.appendChild(back);
  bHead('Search','“'+q+'”');var st=el('p','tr','Searching…');app.appendChild(st);var res=el('div','card');app.appendChild(res);
@@ -3734,5 +3740,4 @@ shareCard=function(k){_shareCard(k);trUI()};
 })();
 
 </script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
-</body></html>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script></body></html>

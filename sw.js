@@ -1,6 +1,6 @@
 // Sursum service worker.
 // IMPORTANT: when you change any file, change the number below (v1 -> v2) so phones pick up the update.
-const CACHE = 'prayer-companion-v9';
+const CACHE = 'prayer-companion-v10';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', function (e) {
@@ -20,7 +20,7 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   var sameOrigin = url.origin === self.location.origin;
-  var fonts = url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
+  var fonts = url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com' || url.hostname === 'cdn.jsdelivr.net';
   if (!sameOrigin && !fonts) return;
 
   if (req.mode === 'navigate') {
