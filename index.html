@@ -507,13 +507,13 @@ nav::before{content:'';position:absolute;left:0;right:0;top:-1px;height:12px;mar
 .gch button.on{background:#e6c266;color:#2a1606;border-color:#e6c266}
 .ggr{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
 .gp{display:block;width:100%;padding:0;margin:0 0 20px;border:0;background:none;text-align:left}
-.gp img{display:block;width:100%;min-height:90px;border-radius:3px;border:1px solid #b88d38;padding:3px;background:#1c100a;box-shadow:0 12px 24px -12px #000,0 0 0 4px #1c100a,0 0 0 5px rgba(184,141,56,.55);box-sizing:border-box}
+.gp img{display:block;width:100%;min-height:40px;height:auto;border-radius:3px;border:1px solid #b88d38;padding:3px;background:#1c100a;box-shadow:0 12px 24px -12px #000,0 0 0 4px #1c100a,0 0 0 5px rgba(184,141,56,.55);box-sizing:border-box}
 .gt{display:block;margin-top:12px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:1.12rem;line-height:1.15}
 .ga{display:block;font-size:.8rem;color:#b9a582;font-style:italic;margin-top:2px}
 .lbx{display:flex;flex-direction:column;z-index:95}
-.lst{position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 64px) 14px 6px}
+.lst{position:relative;flex:1 1 0;overflow:hidden;box-sizing:border-box;min-height:0;display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 64px) 14px 6px}
 .lst.z{display:block;overflow:auto;padding:0;-webkit-overflow-scrolling:touch}
-.lim{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 18px 50px -14px #000;border-radius:2px;cursor:zoom-in;animation:myin .45s ease both}
+.lim{flex:none;display:block;max-width:100%;object-fit:contain;box-shadow:0 18px 50px -14px #000;border-radius:2px;cursor:zoom-in;animation:myin .45s ease both}
 .z .lim{max-width:none;max-height:none;cursor:zoom-out;border-radius:0;animation:none}
 .lin{position:relative;flex:none;text-align:center;padding:10px 22px calc(env(safe-area-inset-bottom,0px) + 14px)}
 .lin h3{font-family:var(--disp);font-weight:500;letter-spacing:.05em;font-size:1.2rem;margin:0;color:#f0d68e}
@@ -525,8 +525,8 @@ nav::before{content:'';position:absolute;left:0;right:0;top:-1px;height:12px;mar
 .hero{cursor:pointer}
 /* gallery card */
 .gcard{display:block;width:100%;padding:12px!important;text-align:center;font:inherit;color:inherit;cursor:pointer}
-.gth{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:10px}
-.gth img{width:100%;height:96px;object-fit:cover;object-position:50% 25%;border-radius:4px;border:1px solid var(--gold);box-sizing:border-box}
+.gth{display:flex;align-items:flex-start;gap:7px;margin-bottom:10px}
+.gth img{flex:1 1 0px;min-width:0;width:0;height:auto;border-radius:4px;border:1px solid var(--gold);box-sizing:border-box}
 .gl{display:block;font-family:var(--disp);letter-spacing:.1em;color:var(--acc);font-size:1.02rem}
 .gs{display:block;font-size:.86rem;font-style:italic;color:var(--mute);margin-top:2px}
 /* crib */
@@ -571,6 +571,7 @@ nav::before{content:'';position:absolute;left:0;right:0;top:-1px;height:12px;mar
 .bnv button.pri{flex:2;background:linear-gradient(180deg,#f0d38a,#c4943a);color:#2a1606;border-color:#f0d38a}
 .bnv button:disabled{opacity:.35}
 @media (prefers-reduced-motion:reduce){.cst,.cstar,.brglow,.lim,.bpn.sw{animation:none!important}}
+@media (orientation:landscape) and (max-height:560px){.lbx{flex-direction:row}.lst{padding:12px 8px 12px 14px;flex:1.35 1 0}.lin{flex:1 1 0;min-width:0;align-self:center;max-height:100%;overflow:auto;box-sizing:border-box;padding:56px 18px 12px}}
 </style></head><body><main id="app"></main>
 <nav><button id="t0" class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="5.5" stroke-width="2.6" stroke-dasharray="0.1 3.35"/><path d="M12 14.5V21M9.8 17.3h4.4"/></svg><span>Rosary</span></button><button id="t1"><svg viewBox="0 0 24 24"><path d="M12 6.5C10.5 5 8 4.5 4.5 4.5v13c3.5 0 6 .5 7.5 2 1.5-1.5 4-2 7.5-2v-13C16 4.5 13.5 5 12 6.5z"/><path d="M12 6.5v13"/></svg><span>Prayers</span></button><button id="t5"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="1.6"/><path d="M12 7.5v7M9.2 10h5.6M5 17.5h14"/></svg><span>Bible</span></button><button id="t2"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Hours</span></button><button id="t3"><svg viewBox="0 0 24 24"><path d="M12 3c2 2.5 3 4 3 5.5a3 3 0 0 1-6 0C9 7 10 5.5 12 3z"/><rect x="9" y="12" width="6" height="9" rx="1"/></svg><span>Devotions</span></button><button id="t4"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-4 3.7-6 7-6s6.2 2 7 6"/></svg><span>Me</span></button></nav>
 <script>
@@ -3144,7 +3145,7 @@ function aboutUI(c){
  para('Many texts were written or translated with the help of Claude, an AI assistant: the saint lives, the journey reflections, the guides, many short prayers, and the Faroese menus. They have not yet been checked by a priest. For anything official, use an approved prayer book or ask a priest.','tr');
  secT(c,'Header images');para('Paintings: Ecce Homo by Antonio Ciseri; Ecce Homo after Gustave Doré; the Crucifixion; Paradise by Giusto de\' Menabuoi (Padua Baptistery); a Madonna and Child after a classical engraving. Mosaics: the Theotokos of Hagia Sophia; Our Lady of Perpetual Help; Christ the High Priest; St. George; the hosts of angels; icons of Christ and Our Lady. Stained glass: the Holy Trinity; the Crucifixion; Saints Teresa, Brigid and Dymphna. Photographs of Seville by Jaime Rodriguez and Fran Silva, and other church photographs. Rosary and Stations paintings include works by Carl Bloch, Murillo, Philippe de Champaigne, Guercino, Tintoretto, Veronese, Raphael, Titian, Velázquez, Guido Reni, Heinrich Hofmann, Frans Schwartz, Francisco Ribalta, Jan Miense Molenaer, Tiepolo, Quentin Massys and others, and a still from the film The Passion of the Christ (2004). The pictures were chosen by the app\'s creator; copyright stays with their owners.','tr');
  secT(c,'Please note');para('This is a personal project, not an official publication of the Catholic Church.');
- var v=el('p','tr','Version 30 · December 2026');v.style.marginTop='14px';c.appendChild(v)}
+ var v=el('p','tr','Version 32 · December 2026');v.style.marginTop='14px';c.appendChild(v)}
 function welcome(force){
  if(!force&&ls('pc-welcomed',false))return;
  var ov=el('div','welcome'),inn=el('div','inner');ov.appendChild(inn);
@@ -4454,7 +4455,7 @@ var _beadRingP=beadRing;beadRing=function(){var svg=_beadRingP(),ns='http://www.
  return svg};
 // ===== v30: gallery, big Rosary, seasonal paintings, Christmas crib =====
 Object.assign(MYART,{'m/cr4':'Jan Miense Molenaer','m/sup4':'Francisco Ribalta','m/sup2':'William Henry Margetson','m/tr2':'William Hole','m/ann3':'Agostino Masucci'});delete MYART['m/bap3'];
-HERO[1].concat(HERO[5],HERO[2],HERO[3],HERO[4]).forEach(function(d){var fix={'m/cr4':'The Crowning with Thorns','m/sup4':'Institution of the Eucharist','m/sup2':'Institution of the Eucharist','m/tr2':'The Transfiguration','m/ann3':'The Annunciation','m/bap3':'The Baptism of Jesus'}[d[0]];if(fix)d[2]=fix+(MYART[d[0]]?' · '+MYART[d[0]]:'')});
+HERO[1].concat(HERO[5],HERO[2],HERO[3],HERO[4]).forEach(function(d){var fix={'m/cr1':'Ecce Homo','m/cr4':'The Crowning with Thorns','m/sup4':'Institution of the Eucharist','m/sup2':'Institution of the Eucharist','m/tr2':'The Transfiguration','m/ann3':'The Annunciation','m/bap3':'The Baptism of Jesus'}[d[0]];if(fix)d[2]=fix+(MYART[d[0]]?' · '+MYART[d[0]]:'')});
 // --- paintings follow the season and the great feasts ---
 var SART={
  advent:['m/ann1','m/ann2','m/ann3','m/ann4','m/vis1','m/vis2','m/vis3','m/vis4','m/vis5','visitation'],
@@ -4499,10 +4500,12 @@ function gallery(){var ov=overlay('gal'),sc=el('div','gsc');ov.appendChild(sc);x
   L.forEach(function(p,k){var b=el('button','gp'),im=artImg(p.n);im.loading='lazy';b.appendChild(im);b.appendChild(el('span','gt',p.t));if(p.a)b.appendChild(el('span','ga',p.a));b.onclick=function(){lightbox(L,k)};cols[k%2].appendChild(b)})}
  fill()}
 function lightbox(L,k){var ov=overlay('lbx'),bg=el('div','lbg'),st=el('div','lst'),inf=el('div','lin');ov.appendChild(bg);ov.appendChild(st);ov.appendChild(inf);xBtn(ov);var zoom=false,tok=0;
- function draw(){var p=L[k],t=++tok;zoom=false;st.className='lst';bg.style.backgroundImage=imgUrls(p.n);st.textContent='';var im=artImg(p.n,'lim');st.appendChild(im);
-  im.onclick=function(e){var r=im.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;zoom=!zoom;st.classList.toggle('z',zoom);if(zoom){im.style.width=r.width*2.4+'px';im.style.height=r.height*2.4+'px';st.scrollLeft=fx*im.offsetWidth-st.clientWidth/2;st.scrollTop=fy*im.offsetHeight-st.clientHeight/2}else{im.style.width=im.style.height=''}};
+ function fit(){var im=st.querySelector('.lim');if(!im||zoom||!im.naturalWidth)return;var c=getComputedStyle(st),W=st.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight),H=st.clientHeight-parseFloat(c.paddingTop)-parseFloat(c.paddingBottom),q=Math.min(W/im.naturalWidth,H/im.naturalHeight);im.style.width=Math.floor(im.naturalWidth*q)+'px';im.style.height=Math.floor(im.naturalHeight*q)+'px'}
+ window.addEventListener('resize',fit);ov.onshut=function(){window.removeEventListener('resize',fit)};
+ function draw(){var p=L[k],t=++tok;zoom=false;st.className='lst';bg.style.backgroundImage=imgUrls(p.n);st.textContent='';var im=artImg(p.n,'lim');st.appendChild(im);im.addEventListener('load',fit);fit();
+  im.onclick=function(e){var r=im.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;zoom=!zoom;st.classList.toggle('z',zoom);if(zoom){im.style.width=r.width*2.4+'px';im.style.height=r.height*2.4+'px';st.scrollLeft=fx*im.offsetWidth-st.clientWidth/2;st.scrollTop=fy*im.offsetHeight-st.clientHeight/2}else fit()};
   inf.textContent='';inf.appendChild(el('h3',0,p.t));if(p.a)inf.appendChild(el('div','la',p.a));
-  var r=p.r&&parseRef(p.r);if(r){var v=el('p','lv');inf.appendChild(v);loadBook(r.b).then(function(B){if(t!=tok)return;var o=[];for(var q=r.a;q<=(r.e||r.a);q++)o.push(B[r.c-1][q-1]);v.textContent='“'+o.join(' ').trim()+'”';v.classList.toggle('more',v.scrollHeight>v.clientHeight+4)}).catch(function(){});
+  var r=p.r&&parseRef(p.r);if(r){var v=el('p','lv');inf.appendChild(v);loadBook(r.b).then(function(B){if(t!=tok)return;var o=[];for(var q=r.a;q<=(r.e||r.a);q++)o.push(B[r.c-1][q-1]);v.textContent='“'+o.join(' ').trim()+'”';v.classList.toggle('more',v.scrollHeight>v.clientHeight+4);fit()}).catch(function(){});
    var b=el('button','lb',bref(r.b,r.c,r.a,r.e)+' ›');b.onclick=function(){shutAll();openRef(r)};inf.appendChild(b)}
   var nv=el('div','lnv'),a=el('button',0,'‹'),c=el('span',0,(k+1)+' / '+L.length),z=el('button',0,'›');a.onclick=ov.prev;z.onclick=ov.next;a.setAttribute('aria-label','Previous');z.setAttribute('aria-label','Next');nv.appendChild(a);nv.appendChild(c);nv.appendChild(z);inf.appendChild(nv)}
  ov.next=function(){k=(k+1)%L.length;draw()};ov.prev=function(){k=(k+L.length-1)%L.length;draw()};swipe(ov,function(){if(!zoom)ov.next()},function(){if(!zoom)ov.prev()});draw()}
@@ -4521,7 +4524,7 @@ function crib(){var d=d0(new Date()),Y=d.getFullYear(),k=mmdd(d);if(!(k>='12-24'
  var ft=el('div','cft');ft.appendChild(el('div','cl',left>1?FO('The Magi are '+left+' days away','Vísmenninir eru '+left+' dagar burturi'):left==1?FO('The Magi arrive tomorrow','Vísmenninir koma í morgin'):FO('The Magi have arrived','Vísmenninir eru komnir')));
  var b=el('button','lb',left>0?'Luke 2 ›':'Matthew 2 ›');b.onclick=function(){openRef(left>0?'Luke 2:1-20':'Matthew 2:1-12')};ft.appendChild(b);c.appendChild(ft);return c}
 var _todayCardG=todayCard;todayCard=function(){_todayCardG();var tc=app.querySelector('.todaycard');if(!tc)return;var cr=crib();if(cr)tc.parentNode.insertBefore(cr,tc);
- var g=el('button','card gcard'),S=seasonArt(new Date()),w=(S.f||S.s||[]).concat(['m/tr3','m/as2','hagia','m/res3']).filter(function(x,k,a){return a.indexOf(x)==k}).slice(0,4),r=el('div','gth');w.forEach(function(n){r.appendChild(artImg(n))});g.appendChild(r);g.appendChild(el('span','gl',FO('The Gallery','Myndasavnið')));g.appendChild(el('span','gs',FO('103 paintings, icons and windows','103 myndir, ikonir og rútar')));g.onclick=gallery;tc.parentNode.insertBefore(g,tc.nextSibling)};
+ var g=el('button','card gcard'),S=seasonArt(new Date()),w=(S.f||S.s||[]).concat(['m/tr3','m/as2','hagia','m/res3']).filter(function(x,k,a){return a.indexOf(x)==k}).slice(0,4),r=el('div','gth');w.forEach(function(n){var q=artImg(n);q.onload=function(){q.style.flex=(q.naturalWidth/q.naturalHeight).toFixed(3)+' 1 0px'};r.appendChild(q)});g.appendChild(r);g.appendChild(el('span','gl',FO('The Gallery','Myndasavnið')));g.appendChild(el('span','gs',FO('103 paintings, icons and windows','103 myndir, ikonir og rútar')));g.onclick=gallery;tc.parentNode.insertBefore(g,tc.nextSibling)};
 // --- the big Rosary ---
 var BROPEN=null;var _heroFxB=heroFx;heroFx=function(x){if(!BROPEN)_heroFxB(x)};
 function bigRosary(){if(CHM||BROPEN)return;var ov=overlay('bro'),bg=el('div','lbg'),st=el('div','bst'),pn=el('div','bpn'),nv=el('div','bnv');BROPEN=ov;[bg,st,pn,nv].forEach(function(e){ov.appendChild(e)});xBtn(ov);
